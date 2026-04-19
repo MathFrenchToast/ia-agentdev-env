@@ -67,7 +67,10 @@ runcmd:
   # 4. Install n8n (pinned version for security and stability)
   - npm install -g n8n
 
-  # 5. Optional: Create a systemd service for n8n to start on boot
+  # 5. Install gh
+  - apt-get install -y gh
+
+  # 6. Optional: Create a systemd service for n8n to start on boot
   - |
     cat <<EOF > /etc/systemd/system/n8n.service
     [Unit]
@@ -132,7 +135,10 @@ Once the VM is provisioned, follow these steps to access your environment.
 Use `virsh` to find the IP assigned by the KVM bridge:
 ```bash
 virsh domifaddr n8n-sandbox
+# single line version
+VM_IP=$(virsh domifaddr n8n-sandbox | awk '/ipv4/ {print $4}' | cut -d/ -f1)
 ```
+
 
 ### Access n8n UI
 1. **Direct Access:** Open `http://<VM-IP>:5678` in your browser.
@@ -153,7 +159,10 @@ tail -f /var/log/cloud-init-output.log
 
 ssh -i ~/.ssh/<your key>> sandbox-admin@<the vm ip>>
 
-Start gemini for the first time and st up the auth
+Start gemini for the first time and set up the auth
+Connect to github, using: gh auth login
+
+You can now go to: http://<ip>>:5678
 
 ---
 
