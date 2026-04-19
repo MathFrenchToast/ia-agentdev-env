@@ -13,6 +13,6 @@ RUN groupadd -g $MY_GID agentgroup && \
     echo "agent ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
 
 # Installation des CLI (Exemple pour Gemini ou Claude Code)
-RUN npm install -g @anthropic-ai/claude-code
+RUN npm install -g @anthropic-ai/claude-code @google/gemini-cli
 
 USER agent
